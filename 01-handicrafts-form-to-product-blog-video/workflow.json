@@ -1,0 +1,2116 @@
+{
+  "name": "PLANTREA - Handicrafts Form to Product, Heritage Blog and Video",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Add a Wayanad Handicraft",
+        "formDescription": "Upload 3 to 8 real photos of the exact piece, fill in the details, and the product page, blog and video are made automatically. You will get a message on Telegram when they are live.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Item Name",
+              "placeholder": "e.g. Bamboo Pen Holder",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Item Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Pen holder"
+                  },
+                  {
+                    "option": "Tray"
+                  },
+                  {
+                    "option": "Basket"
+                  },
+                  {
+                    "option": "Planter or pot"
+                  },
+                  {
+                    "option": "Plant stand"
+                  },
+                  {
+                    "option": "Mug or cup"
+                  },
+                  {
+                    "option": "Wall decor"
+                  },
+                  {
+                    "option": "Lamp or shade"
+                  },
+                  {
+                    "option": "Storage box"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Photos",
+              "fieldType": "file",
+              "acceptFileTypes": ".jpg,.jpeg,.png,.webp",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Price (INR)",
+              "fieldType": "number",
+              "placeholder": "Item price shown on the site",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Quantity Available",
+              "fieldType": "number",
+              "placeholder": "e.g. 1",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Material",
+              "placeholder": "e.g. Bamboo, natural finish",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Size (cm)",
+              "placeholder": "e.g. 12 x 8 x 10 (length x width x height)"
+            },
+            {
+              "fieldLabel": "Weight (grams)",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Handmade",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Not sure"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Made By or Source (optional)",
+              "placeholder": "Only fill if you want it published, e.g. an artisan family in Meppadi"
+            },
+            {
+              "fieldLabel": "Shipping Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Standard (packing and shipping charged separately)"
+                  },
+                  {
+                    "option": "Premium small (free shipping, included in price)"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your Cost Price (private, not published)",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Story or Extra Details",
+              "fieldType": "textarea",
+              "placeholder": "Optional: who made it, what it is used for, anything true that makes it special. Only facts you can stand behind."
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Create listing, blog and video",
+          "path": "handicraft-listing",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thank you! The product page, blog and video are being made. You will get a message on Telegram when they are live."
+            }
+          }
+        }
+      },
+      "id": "58c4a61e-65d4-4a32-bc26-eaa491155f31",
+      "name": "Handicraft Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c62bb259-dcf6-4594-b4b6-6a8d3c83de53",
+              "name": "siteName",
+              "value": "plantrea.com",
+              "type": "string"
+            },
+            {
+              "id": "3bdc5792-4a6d-4b5f-b773-f002f78753da",
+              "name": "siteUrl",
+              "value": "https://plantrea.com",
+              "type": "string"
+            },
+            {
+              "id": "8571ac5b-b473-42a0-b400-229076bce813",
+              "name": "shopUrl",
+              "value": "https://plantrea.com/shop-2/",
+              "type": "string"
+            },
+            {
+              "id": "bc1e9073-ecf9-4692-b507-203e9ac2b0d1",
+              "name": "brand",
+              "value": "Wynorg Nursery",
+              "type": "string"
+            },
+            {
+              "id": "e3a6945f-0513-47e3-9069-03754da7df20",
+              "name": "productCategoryId",
+              "value": "523",
+              "type": "string"
+            },
+            {
+              "id": "b0d20c66-5ca9-481f-ab9c-2e37ecbea1d1",
+              "name": "blogCategoryId",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "42648ddb-d04e-440a-91a0-6cd5c11013f2",
+              "name": "shippingClassStandard",
+              "value": "handicrafts",
+              "type": "string"
+            },
+            {
+              "id": "3609c6fb-3c7f-4b5d-ae08-6e0df163a744",
+              "name": "shippingClassPremium",
+              "value": "handicrafts-small",
+              "type": "string"
+            },
+            {
+              "id": "16b08881-0509-4c65-acca-f826b5fd1b8c",
+              "name": "listingStatus",
+              "value": "publish",
+              "type": "string"
+            },
+            {
+              "id": "eaad1580-45f5-4897-a070-77921b880f9c",
+              "name": "maxPhotos",
+              "value": 8,
+              "type": "number"
+            },
+            {
+              "id": "102748a2-86ff-4d19-8284-0f6815b74968",
+              "name": "originNote",
+              "value": "Items are sourced in Wayanad, Kerala.",
+              "type": "string"
+            },
+            {
+              "id": "bc7ea2e9-aa24-4fcc-a65f-8eae39c555fc",
+              "name": "standardShippingText",
+              "value": "Packing and shipping for this item are charged separately at checkout. Each piece is packed in a protective box with cushioning.",
+              "type": "string"
+            },
+            {
+              "id": "cd10b19e-dd86-49c2-adcd-9da315a6d484",
+              "name": "premiumShippingText",
+              "value": "Free shipping: packing and shipping are included in the price. Each piece is packed in a protective box with cushioning.",
+              "type": "string"
+            },
+            {
+              "id": "f804ca70-b440-427c-8004-065261f6c097",
+              "name": "policyText",
+              "value": "Each piece is natural and may vary slightly in colour, grain and finish. If your item arrives damaged or is not the item you ordered, contact us within 48 hours of delivery with photos for a replacement or refund. Returns for change of mind are not accepted on handicrafts.",
+              "type": "string"
+            },
+            {
+              "id": "7ee19ca1-da79-4bec-8a38-91ff6f2c7fb2",
+              "name": "weatherPlace",
+              "value": "Kalpetta",
+              "type": "string"
+            },
+            {
+              "id": "118093f5-ede4-42d2-ab30-124ae8149a7a",
+              "name": "weatherLat",
+              "value": "11.6103",
+              "type": "string"
+            },
+            {
+              "id": "11f44a68-6b32-4310-8c43-274c2baa487b",
+              "name": "weatherLon",
+              "value": "76.0830",
+              "type": "string"
+            },
+            {
+              "id": "88bac315-2750-4fc9-9d01-3a3987024773",
+              "name": "whatsappNumber",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ae8f4f10-85d6-48f4-b9ba-503ce628ef3f",
+              "name": "telegramChatId",
+              "value": "YOUR_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "7654d747-b3ae-4977-ae77-49aee4215236",
+              "name": "igUserId",
+              "value": "YOUR_INSTAGRAM_USER_ID",
+              "type": "string"
+            },
+            {
+              "id": "6799c1cd-8db8-4d0b-855c-026109de4571",
+              "name": "youtubePrivacy",
+              "value": "public",
+              "type": "string"
+            },
+            {
+              "id": "294d2037-3eaa-46b6-85fa-2d84fe91e576",
+              "name": "postToSocials",
+              "value": "No",
+              "type": "string"
+            },
+            {
+              "id": "6ffe9d5c-0af9-495f-ae0d-a606621fe1fc",
+              "name": "shotstackEnv",
+              "value": "stage",
+              "type": "string"
+            },
+            {
+              "id": "208cbe7c-579c-49e2-aaad-41c832e6073c",
+              "name": "shotstackApiKey",
+              "value": "YOUR_SHOTSTACK_API_KEY",
+              "type": "string"
+            },
+            {
+              "id": "1036904b-f391-4362-90cf-7ae9ec50155c",
+              "name": "logSheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b54773aa-82b5-4902-b0ab-bf96fbfdf321",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const form = $('Handicraft Form').first();\nconst cfg = $('Config').first().json;\nconst j = form.json || {};\n\nconst nameRaw = String(j['Item Name'] || '').replace(/\\s+/g, ' ').trim();\nif (!nameRaw) throw new Error('Item Name is empty');\nconst name = nameRaw.split(' ').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' ');\nconst slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'handicraft';\n\nconst bin = form.binary || {};\nconst keys = Object.keys(bin).filter(k => String(bin[k].mimeType || '').startsWith('image/')).slice(0, cfg.maxPhotos || 8);\nif (!keys.length) throw new Error('No photos were received from the form');\n\nconst extOf = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };\nconst stamp = Date.now();\nreturn keys.map((k, i) => {\n  const b = { ...bin[k] };\n  const ext = extOf[b.mimeType] || 'jpg';\n  b.fileName = 'hc-' + slug + '-' + stamp + '-' + (i + 1) + '.' + ext;\n  b.fileExtension = ext;\n  return { json: { name, slug, index: i, total: keys.length }, binary: { data: b }, pairedItem: { item: 0 } };\n});\n"
+      },
+      "id": "87c272bd-6ec0-487a-8398-427e72c9ca08",
+      "name": "Prepare Photos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 1600,
+        "height": 1600,
+        "resizeOption": "onlyIfLarger",
+        "options": {}
+      },
+      "id": "3b672af7-ef0f-4d5e-b406-66f459cc0bec",
+      "name": "Resize Photo",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        672,
+        544
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://plantrea.com/wp-json/wp/v2/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "={{ $binary.data.mimeType }}"
+            },
+            {
+              "name": "Content-Disposition",
+              "value": "=attachment; filename=\"{{ $binary.data.fileName || 'handicraft.jpg' }}\""
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "9d7ec6b7-dd15-482a-abeb-1b86acadadbb",
+      "name": "Upload Photo to Plantrea",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        544
+      ],
+      "credentials": {
+        "wordpressApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "PLANTREA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const prep = $('Prepare Photos').all();\nconst ups = $input.all();\nconst form = $('Handicraft Form').first().json;\nconst cfg = $('Config').first().json;\n\nconst photos = ups.map(u => ({ id: u.json.id, url: u.json.source_url })).filter(p => p.url);\nif (photos.length < 1) throw new Error('No photo was uploaded to WordPress. Check the Plantrea WordPress credential and upload size limit.');\n\nconst price = Number(String(form['Price (INR)'] === undefined ? '' : form['Price (INR)']).replace(/[^0-9.]/g, ''));\nif (!(price > 0)) throw new Error('Price (INR) must be a number greater than 0');\nconst categoryId = Number(String(cfg.productCategoryId || '').replace(/[^0-9]/g, ''));\nif (!categoryId) throw new Error('Set productCategoryId in Config: the WooCommerce category ID of Handicrafts (Products > Categories, hover the category to see its ID).');\n\nconst shipType = String(form['Shipping Type'] || '');\nconst premium = /premium/i.test(shipType);\nconst shippingClass = premium ? cfg.shippingClassPremium : cfg.shippingClassStandard;\nconst shippingText = premium ? cfg.premiumShippingText : cfg.standardShippingText;\n\nconst qty = Math.max(1, parseInt(form['Quantity Available'], 10) || 1);\nconst cost = Number(String(form['Your Cost Price (private, not published)'] || '').replace(/[^0-9.]/g, '')) || 0;\nconst clean = k => String(form[k] === undefined ? '' : form[k]).replace(/\\s+/g, ' ').trim();\n\nconst ist = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString();\nconst sku = 'HC-' + ist.slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();\n\nreturn [{ json: {\n  name: prep[0].json.name,\n  itemType: clean('Item Type'),\n  price, qty, cost, sku,\n  material: clean('Material'),\n  size: clean('Size (cm)'),\n  weight: clean('Weight (grams)'),\n  handmade: clean('Handmade'),\n  madeBy: clean('Made By or Source (optional)'),\n  story: String(form['Story or Extra Details'] || '').trim(),\n  premium, shippingClass, shippingText,\n  categoryId,\n  photoUrls: photos.map(p => p.url),\n  photoIds: photos.map(p => p.id),\n  coverId: photos[0].id,\n  coverUrl: photos[0].url\n}, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "7db47b96-fc19-422f-bf15-ad3283e95e46",
+      "name": "Collect Photos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegramChatId }}",
+        "text": "=Received {{ $json.photoUrls.length }} photo(s) for {{ $json.name }}. Making the product page, blog and video now. You will get another message when they are live (about 10 minutes).",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "2f68bc00-9429-4587-a0b6-1303928d2b6d",
+      "name": "Notify: Received",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        384
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "winfoshorts"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write the product copy for this handicraft listing on plantrea.com.\n\nFACTS (use only these):\nItem name: {{ $json.name }}\nItem type: {{ $json.itemType }}\nMaterial: {{ $json.material }}\nSize (cm): {{ $json.size || 'not given' }}\nWeight (grams): {{ $json.weight || 'not given' }}\nHandmade: {{ $json.handmade || 'not stated' }}\nMade by / source: {{ $json.madeBy || 'not given' }}\nSeller's notes: {{ $json.story || 'none' }}\nOrigin note: {{ $('Config').first().json.originNote }}\nShipping: {{ $json.premium ? 'free shipping included in the price' : 'packing and shipping charged separately' }}",
+        "options": {
+          "systemMessage": "=You write honest, attractive product copy for {{ $('Config').first().json.siteName }}, the online store of {{ $('Config').first().json.brand }} (Wayanad, Kerala), which sells Wayanad handicrafts and plants.\n\nACCURACY RULES (very important):\n- Use ONLY the facts given. Never invent materials, sizes, uses, makers, history, certifications or features.\n- Do NOT use the words rare, antique, authentic, tribal, certified, eco-friendly, food safe, waterproof, premium quality or award-winning unless the facts or seller's notes state it.\n- Say handmade or handcrafted ONLY if Handmade is Yes.\n- Mention who made it ONLY if Made by / source is given, in the seller's own words.\n- No prices, no discounts, no stock or scarcity claims.\n- Natural materials vary: you may say each piece can vary slightly.\n\nWrite in simple, warm English for Indian buyers.\n\nReturn ONLY one raw JSON object, no markdown, no code fences, exactly these keys:\n{\n \"product_name\": \"clear title under 70 characters, item name plus material, e.g. Bamboo Pen Holder - Wayanad Handicraft\",\n \"short_description\": \"one or two plain sentences, under 160 characters\",\n \"description_html\": \"HTML using only p, ul, li, strong: two short paragraphs then a <ul> of 4-6 feature points taken from the facts\",\n \"meta_description\": \"under 155 characters\",\n \"seo_title\": \"under 60 characters\",\n \"image_alt\": \"under 110 characters describing the photo\",\n \"blog_title\": \"a blog title under 70 characters about this item with a Wayanad craft or heritage angle\",\n \"tags\": \"6 to 10 comma separated keywords\"\n}"
+        }
+      },
+      "id": "9a9899f3-fc30-499c-8697-515ba4098b98",
+      "name": "AI Agent - Product Copy",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1568,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.5
+        }
+      },
+      "id": "26ba1959-8320-4a39-9d60-638ff848034c",
+      "name": "Gemini - Product Copy",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        912
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account RE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const col = $('Collect Photos').first().json;\nconst cfg = $('Config').first().json;\nlet raw = String($json.output || $json.text || '');\nconst m = raw.match(/\\{[\\s\\S]*\\}/);\nif (!m) throw new Error('Product copy agent returned no JSON: ' + raw.slice(0, 200));\nlet p;\ntry { p = JSON.parse(m[0]); } catch (e) { throw new Error('Could not parse product copy JSON: ' + m[0].slice(0, 200)); }\nObject.keys(p).forEach(k => { if (typeof p[k] === 'string') p[k] = p[k].replace(/\\*+/g, '').trim(); });\nif (!p.product_name) throw new Error('No product_name in agent output');\n\nconst esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst rows = [\n  ['Item', col.itemType],\n  ['Material', col.material],\n  ['Size (cm)', col.size],\n  ['Weight (grams)', col.weight],\n  ['Handmade', /^yes/i.test(col.handmade) ? 'Yes' : ''],\n  ['Made by / source', col.madeBy]\n].filter(r => r[1]);\nconst table = '<h3>Details</h3><table><tbody>' + rows.map(r => '<tr><td><strong>' + r[0] + '</strong></td><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table>';\n\nconst description =\n  '<p>' + esc(p.short_description || '') + '</p>\\n' +\n  String(p.description_html || '').replace(/^```(?:html)?\\s*/i, '').replace(/```\\s*$/, '') + '\\n' +\n  table + '\\n' +\n  '<h3>Packing, shipping and policy</h3><p>' + esc(col.shippingText) + '</p><p>' + esc(cfg.policyText) + '</p>';\n\nconst tags = String(p.tags || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 10);\nreturn [{ json: {\n  product_name: p.product_name.slice(0, 120),\n  short_description: String(p.short_description || '').slice(0, 300),\n  description,\n  meta_description: String(p.meta_description || p.short_description || '').slice(0, 160),\n  seo_title: String(p.seo_title || p.product_name).slice(0, 70),\n  image_alt: String(p.image_alt || p.product_name).slice(0, 120),\n  blog_title: String(p.blog_title || (p.product_name + ': Craft, Heritage and Care')).slice(0, 110),\n  tags\n}, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "8569200a-26a3-458d-835f-438645613751",
+      "name": "Parse Product Copy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "product",
+        "operation": "create",
+        "name": "={{ $('Parse Product Copy').first().json.product_name }}",
+        "additionalFields": {
+          "catalogVisibility": "visible",
+          "categories": "={{ [Number($('Collect Photos').first().json.categoryId)] }}",
+          "description": "={{ $('Parse Product Copy').first().json.description }}",
+          "manageStock": true,
+          "regularPrice": "={{ String($('Collect Photos').first().json.price) }}",
+          "shippingClass": "={{ $('Collect Photos').first().json.shippingClass }}",
+          "shortDescription": "={{ $('Parse Product Copy').first().json.short_description }}",
+          "sku": "={{ $('Collect Photos').first().json.sku }}",
+          "status": "={{ $('Config').first().json.listingStatus }}",
+          "stockQuantity": "={{ $('Collect Photos').first().json.qty }}",
+          "stockStatus": "instock",
+          "type": "simple"
+        },
+        "dimensionsUi": {},
+        "imagesUi": {
+          "imagesValues": [
+            {
+              "alt": "={{ $('Parse Product Copy').first().json.image_alt }}",
+              "src": "={{ $('Collect Photos').first().json.coverUrl }}",
+              "name": "={{ $('Parse Product Copy').first().json.product_name }}"
+            }
+          ]
+        },
+        "metadataUi": {}
+      },
+      "id": "37ee3f51-6f0a-4e31-b734-b7c0e9a0058b",
+      "name": "Create WooCommerce Product",
+      "type": "n8n-nodes-base.wooCommerce",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        688
+      ],
+      "credentials": {
+        "wooCommerceApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "PLANTREA"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "b1c22742-8da0-4326-aa9a-f3d35267c19b",
+              "leftValue": "={{ !!$json.id }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "45d7ab9c-6d8b-470d-a71a-5d3a1e786729",
+      "name": "Product Created?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegramChatId }}",
+        "text": "=Handicraft listing FAILED for {{ $('Collect Photos').first().json.name }}: the WooCommerce product was not created. Nothing was posted.\n{{ $json.error?.message || $json.message || '' }}\nCheck productCategoryId in Config and the WooCommerce credential.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "9b4f5d80-9aec-41a7-aee2-d67c80c42bd5",
+      "name": "Alert: Product Failed",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2464,
+        848
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "winfoshorts"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ 'https://plantrea.com/wp-json/wc/v3/products/' + $('Create WooCommerce Product').first().json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ images: $('Collect Photos').first().json.photoIds.map((id, i) => ({ id: id, alt: $('Parse Product Copy').first().json.image_alt, position: i })), shipping_class: $('Collect Photos').first().json.shippingClass }) }}",
+        "options": {}
+      },
+      "id": "ab5ee9f9-cc74-4fa4-93ea-57eb5693b4e5",
+      "name": "Finish Product",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2464,
+        688
+      ],
+      "credentials": {
+        "wordpressApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "PLANTREA"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.open-meteo.com/v1/forecast?latitude=' + $('Config').first().json.weatherLat + '&longitude=' + $('Config').first().json.weatherLon + '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=Asia%2FKolkata' }}",
+        "options": {}
+      },
+      "id": "59d747a0-a9c8-4970-a9ad-d484096e1a28",
+      "name": "Get Wayanad Weather",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        1024
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const col = $('Collect Photos').first().json;\nconst copy = $('Parse Product Copy').first().json;\nconst prod = $('Create WooCommerce Product').first().json;\nconst fin = $('Finish Product').first().json || {};\nconst cfg = $('Config').first().json;\nconst w = $input.first().json || {};\n\nconst WMO = { 0: 'clear sky', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast', 45: 'foggy', 48: 'foggy', 51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle', 61: 'light rain', 63: 'rain', 65: 'heavy rain', 80: 'rain showers', 81: 'rain showers', 82: 'heavy rain showers', 95: 'thunderstorms', 96: 'thunderstorms', 99: 'thunderstorms' };\nlet weatherLine = '';\nconst cur = w.current;\nif (cur && cur.temperature_2m !== undefined) {\n  const date = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);\n  const desc = WMO[cur.weather_code] || 'changing weather';\n  weatherLine = 'On ' + date + ' in ' + cfg.weatherPlace + ', Wayanad: about ' + Math.round(cur.temperature_2m) + ' degrees Celsius, ' + desc + ', humidity about ' + Math.round(cur.relative_humidity_2m) + ' percent.';\n}\nconst shippingApplied = fin && Number(fin.shipping_class_id) > 0;\n\nreturn [{ json: {\n  name: col.name, itemType: col.itemType, material: col.material, size: col.size, weight: col.weight,\n  handmade: col.handmade, madeBy: col.madeBy, story: col.story, price: col.price, premium: col.premium,\n  blogTitle: copy.blog_title, productName: copy.product_name, productLink: prod.permalink, productId: prod.id,\n  weatherLine, shippingApplied\n}, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "b40839e1-1809-4d29-a41b-ef3e441fc412",
+      "name": "Build Blog Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a heritage-rich Wayanad blog post (about 1100 to 1400 words) about this handicraft item sold on plantrea.com.\n\nItem: {{ $json.name }} ({{ $json.itemType }})\nMaterial: {{ $json.material }}\nSize (cm): {{ $json.size || 'not given' }}\nWeight (grams): {{ $json.weight || 'not given' }}\nHandmade: {{ $json.handmade || 'not stated' }}\nMade by / source: {{ $json.madeBy || 'not given' }}\nSeller's notes: {{ $json.story || 'none' }}\nDated weather note (real, use as one sentence in the climate section): {{ $json.weatherLine || 'not available' }}",
+        "options": {
+          "systemMessage": "=You write for {{ $('Config').first().json.siteName }}, the online home of {{ $('Config').first().json.brand }} (Wayanad, Kerala), which sells Wayanad handicrafts and live plants. You write a warm, well-informed blog post about ONE handicraft item, set in the context of Wayanad's heritage, climate and communities.\n\nVOICE: knowledgeable, respectful, welcoming. Plain English for Indian readers. Never promotional hype.\n\nREQUIRED STRUCTURE (clean HTML):\n<p> Short intro naming the item and Wayanad\n<h2> About This Piece (use only the facts given: material, size, type, handmade status, notes)\n<h2> Craft Traditions of Wayanad (adapt to the ACTUAL material: bamboo and cane, wood, coconut shell, clay and so on; general traditions only)\n<h2> Wayanad: Land, History and Heritage (use at most three of the safe anchors below)\n<h2> Wayanad's Climate and Seasons, and Caring for Your Piece (general seasons; use the dated weather note as ONE sentence if provided; practical care advice for natural materials in a humid hill climate)\n<h2> Ways to Use and Style It (home, desk, gifting; mention that it pairs well with plants and link the words 'plants from our collection' to {{ $('Config').first().json.shopUrl }})\n<h2> Visiting Wayanad? (one short, general paragraph about looking for local crafts; no opening hours, fees or prices)\n<h2> Frequently Asked Questions (three questions and answers based only on the given facts and general care)\n<h2> Final Thoughts\n\nSAFE HERITAGE ANCHORS (general knowledge you may use, never expanded with invented detail):\n- Wayanad is a hill district in northern Kerala on the Western Ghats, with forests, wildlife sanctuaries and coffee, tea, pepper and cardamom plantations.\n- Edakkal Caves hold ancient rock engravings and are among Kerala's best-known heritage sites.\n- Kerala Varma Pazhassi Raja resisted the East India Company in the forests of this region around the turn of the nineteenth century.\n- Sulthan Bathery has an old Jain temple, and its name is traditionally linked to a Sultan's battery.\n- Thirunelli Temple stands on the forest edge near the Brahmagiri hills and is often described as an ancient pilgrimage site.\n- Wayanad has a significant adivasi (tribal) population. Communities include the Paniya, Kurichya, Kuruma, Adiya and Kattunayakan. Many communities have long traditions of using bamboo, reed and other forest materials in daily life; traditions differ from community to community.\n- Seasons: warm and drier from March to May, heavy monsoon rain from June to September, a cooler and misty period from October to February, especially at higher places.\n\nACCURACY RULES (important):\n- NEVER say or imply that this item was made by any community, family, shop or person unless 'Made by / source' says so, and then use the given words exactly.\n- NEVER call the item handmade, tribal, authentic, rare, antique, certified, eco-friendly, food safe or waterproof unless the facts state it.\n- Do not invent history, legends, dates, numbers, prices, opening hours or fees. Do not connect the item to any heritage site or person.\n- Weather: use only the dated weather note provided, as one sentence; never invent weather. If none is provided, write only general seasonal information.\n- If unsure, write more generally ('traditionally', 'in many parts of Kerala') or leave it out.\n- Be respectful when writing about communities: no stereotypes, no exoticising.\n\nOUTPUT RULES:\n- Clean HTML for WordPress: p, h2, h3, ul, ol, li, strong, em, a. No h1 (the title is added separately). Do not add images (photos are inserted automatically).\n- No markdown symbols, no JSON, no commentary, no mention of AI.\n- Short paragraphs (2-4 lines). SEO-natural, never keyword-stuffed.\n- Do not write a buy button or price: a product card is added automatically.\n\nEND THE ARTICLE WITH THIS EXACT LINE in <p><strong><em> tags:\nExplore Wayanad handicrafts and plants at {{ $('Config').first().json.siteName }}."
+        }
+      },
+      "id": "db967954-bbb7-4cb9-8eb7-34665d7f50d2",
+      "name": "AI Agent - Heritage Blog",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        448,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.8
+        }
+      },
+      "id": "86801ea3-3c88-4ff0-8d70-bdc7761860cc",
+      "name": "Gemini - Blog",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        448,
+        1248
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api FK"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const ctx = $('Build Blog Context').first().json;\nconst col = $('Collect Photos').first().json;\nconst cfg = $('Config').first().json;\nlet body = String($('AI Agent - Heritage Blog').first().json.output || '');\nbody = body.replace(/^```(?:html)?\\s*/i, '').replace(/```\\s*$/, '').trim();\nbody = body.replace(/<h1[^>]*>[\\s\\S]*?<\\/h1>/i, '').trim();\nif (!body || /ERROR_MISSING/i.test(body)) throw new Error('Blog writer returned no article: ' + body.slice(0, 120));\n\nconst endLine = 'Explore Wayanad handicrafts and plants at ' + cfg.siteName + '.';\nif (!body.includes(cfg.siteName)) body += '\\n<p><strong><em>' + endLine + '</em></strong></p>';\n\n// spread the photos through the article (photo 1 is the featured image)\nconst inline = (col.photoUrls || []).slice(1);\nif (inline.length) {\n  const parts = body.split(/(?=<h2[\\s>])/i);\n  const slots = {};\n  const last = Math.max(0, parts.length - 2);\n  inline.forEach((url, k) => {\n    let idx = Math.round((k + 1) * parts.length / (inline.length + 1)) - 1;\n    idx = Math.max(0, Math.min(idx, last));\n    const fig = '<figure style=\"margin:22px 0;text-align:center;\"><img src=\"' + url + '\" alt=\"' + col.name + ', Wayanad handicraft - photo ' + (k + 2) + '\" loading=\"lazy\" style=\"max-width:100%;height:auto;border-radius:8px;\" /><figcaption><em>' + col.name + '</em></figcaption></figure>';\n    (slots[idx] = slots[idx] || []).push(fig);\n  });\n  body = parts.map((p, i) => p + (slots[i] ? '\\n' + slots[i].join('\\n') + '\\n' : '')).join('');\n}\n\nconst btn = 'color:#ffffff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;display:inline-block;margin:4px;';\nconst priceTxt = '\\u20B9' + Number(col.price).toLocaleString('en-IN');\nconst shipTxt = col.premium ? 'Free shipping (included in the price)' : 'Packing and shipping charged separately at checkout';\nlet buttons = '<a href=\"' + ctx.productLink + '\" style=\"background-color:#0b3d2e;' + btn + '\">View this piece on ' + cfg.siteName + '</a> ' +\n  '<a href=\"' + cfg.shopUrl + '\" style=\"background-color:#6b8e23;' + btn + '\">Shop our plants</a>';\nconst wa = String(cfg.whatsappNumber || '').replace(/[^0-9]/g, '');\nif (wa) buttons += ' <a href=\"https://wa.me/' + wa + '?text=' + encodeURIComponent('Hi! I have a question about ' + col.name) + '\" style=\"background-color:#25D366;' + btn + '\">Ask on WhatsApp</a>';\n\nconst card = '<div style=\"border:2px solid #0b3d2e;border-radius:10px;padding:18px;margin:28px 0;background:#f3faf6;overflow:hidden;\">' +\n  '<img src=\"' + col.coverUrl + '\" alt=\"' + col.name + '\" style=\"float:left;width:150px;height:150px;object-fit:cover;border-radius:8px;margin:0 16px 8px 0;\" />' +\n  '<h3 style=\"margin-top:0;\">' + ctx.productName + '</h3>' +\n  '<p><strong>' + priceTxt + '</strong><br/>' + shipTxt + '</p>' +\n  '<p>Each piece is natural and may vary slightly. Full details and our replacement policy are on the product page.</p></div>' +\n  '<p style=\"text-align:center;\">' + buttons + '</p>';\n\nconst pre = '<p><em>By the ' + cfg.siteName + ' team, ' + cfg.brand + ', Wayanad</em></p>\\n' + body;\nconst post = '\\n' + card + '\\n';\nreturn [{ json: { title: ctx.blogTitle, pre_html: pre, post_html: post, full_html: pre + post }, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "6aedfdc3-f037-49b1-830d-5001fb85443c",
+      "name": "Build Post HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://plantrea.com/wp-json/wp/v2/posts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: $json.title, content: $json.full_html, status: $('Config').first().json.listingStatus, featured_media: $('Collect Photos').first().json.coverId, ...(Number($('Config').first().json.blogCategoryId) ? { categories: [Number($('Config').first().json.blogCategoryId)] } : {}) }) }}",
+        "options": {}
+      },
+      "id": "95ba1271-8288-47c2-a4cd-6c6bc7f518e5",
+      "name": "Create Blog Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        1024
+      ],
+      "credentials": {
+        "wordpressApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "PLANTREA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegramChatId }}",
+        "text": "=Listing is live!\n{{ $('Parse Product Copy').first().json.product_name }}\nProduct: {{ $('Create WooCommerce Product').first().json.permalink }}\nBlog: {{ $json.link }}\n{{ $('Build Blog Context').first().json.shippingApplied ? '' : 'WARNING: the shipping class was NOT applied. Create the shipping classes with the slugs in Config (WooCommerce > Settings > Shipping > Classes), then set it on this product.' }}\nThe video is being made now (about 10 minutes).",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "1338c6c5-6251-4287-a187-35985cdb5c25",
+      "name": "Notify: Listing Live",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        912
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "winfoshorts"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const styles = [\n  { name: 'Quiet Craft Story', instructions: 'FORMAT: Calm and unhurried. Open with the feeling of holding a well-made natural piece, then two or three concrete facts about it.' },\n  { name: 'Quick Practical Rundown', instructions: 'FORMAT: Straight to the point. Name the piece, then three useful facts back to back: material, size, how you would use it.' },\n  { name: 'Question Hook', instructions: 'FORMAT: Open with a real question a buyer would ask about this kind of piece, then answer it directly using the given facts.' },\n  { name: 'Wayanad Heritage Angle', instructions: 'FORMAT: Open with one safe, general line about Wayanad and its tradition of working with natural materials, then move to this piece and its facts.' },\n  { name: 'Home Styling Idea', instructions: 'FORMAT: Open with a simple picture of where this piece could sit in a home, desk or garden, then give two or three facts.' }\n];\nconst s = styles[Math.floor(Math.random() * styles.length)];\nreturn [{ json: {\n  style_instructions: s.instructions,\n  persona_instructions: 'VOICE: a thoughtful, trustworthy Wayanad shopkeeper who loves natural crafts. Warm, clear, unhurried, honest.',\n  persona_name: s.name\n}, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "7459f241-4cca-4360-ba4d-0c9957b59e2c",
+      "name": "Pick Narrator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write the voiceover for a short vertical video about this handicraft item, condensing the blog post below.\n\nItem: {{ $('Collect Photos').first().json.name }}\nMaterial: {{ $('Collect Photos').first().json.material }}\nSize (cm): {{ $('Collect Photos').first().json.size || 'not given' }}\nHandmade: {{ $('Collect Photos').first().json.handmade || 'not stated' }}\nMade by / source: {{ $('Collect Photos').first().json.madeBy || 'not given' }}\n\nSOURCE BLOG POST (take facts from here, do not copy sentences):\n{{ String($('AI Agent - Heritage Blog').first().json.output).replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 6000) }}\n\nPick 3 concrete facts about the piece itself and add at most ONE safe line of Wayanad heritage or climate.",
+        "options": {
+          "systemMessage": "=You voice short vertical videos for {{ $('Config').first().json.siteName }}, which sells Wayanad handicrafts and plants.\n\nTODAY'S NARRATOR:\n{{ $json.persona_instructions }}\n\n{{ $json.style_instructions }}\n\nThe visuals are real photos of this exact piece, but you do not know which photo is on screen at any moment, so the script must work as pure audio. Never say 'as you can see' or 'look at this'. Only use facts that appear in the source post. Never say or imply the item is handmade, tribal, authentic, rare, antique, certified, eco-friendly, food safe or waterproof unless the source post states it. Never invent prices, timings or maker names.\n\nLENGTH: the main script is 60-75 words (about 25-30 seconds read aloud). Do NOT mention any website, price, shipping or sign-off: a fixed closing line is added automatically.\n\nRespond with ONLY a raw JSON object, no markdown, no code fences, exactly this shape:\n{\n  \"hook\": \"on-screen opening text, 3-7 words, no emoji\",\n  \"voiceover_script\": \"ONE smooth spoken paragraph, plain narration, no quotation marks, no markdown, 60-75 words\",\n  \"video_title\": \"video title under 90 characters, mentions the item, no hashtags\",\n  \"description\": \"2-3 sentence description about this specific item\",\n  \"tags\": [\"5 to 8 relevant tags\"]\n}"
+        }
+      },
+      "id": "dc4d731d-7eb1-456c-8f2a-bf4535b73d22",
+      "name": "AI Agent - Shorts Scriptwriter",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1344,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.8
+        }
+      },
+      "id": "c3da9de1-e4df-451c-b6d7-2a186cca7539",
+      "name": "Gemini - Shorts",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        1376
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api wayanadinfo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst col = $('Collect Photos').first().json;\nconst raw = String($json.output || $json.text || '');\nconst m = raw.match(/\\{[\\s\\S]*\\}/);\nif (!m) throw new Error('Script agent returned no JSON: ' + raw.slice(0, 200));\nconst s = JSON.parse(m[0]);\nif (!s.voiceover_script) throw new Error('No voiceover_script in agent output');\n\n// Fixed spoken closing, always added exactly as written\nconst outro = 'Find it at plantrea dot com, in the handicrafts section. A Wynorg Nursery store.';\nconst main = String(s.voiceover_script).replace(/[\"\\u201C\\u201D]/g, '').replace(/\\s+/g, ' ').trim();\n\nlet title = String(s.video_title || col.name + ' - Wayanad Handicraft').replace(/#\\w+/g, '').trim();\ntitle = (title.length > 88 ? title.slice(0, 88).trim() : title) + ' #Shorts';\n\nconst tags = Array.isArray(s.tags) ? s.tags.slice(0, 8) : [];\nconst extra = [col.name, 'Wayanad', 'Wayanad handicrafts', 'Kerala handicrafts', 'Plantrea'];\nif (/bamboo/i.test(col.material + ' ' + col.name)) extra.push('Bamboo craft');\nextra.forEach(t => { if (!tags.includes(t)) tags.push(t); });\n\nreturn [{ json: {\n  hook: String(s.hook || '').slice(0, 60),\n  main_script: main,\n  outro_script: outro,\n  voiceover_script: main + ' ' + outro,\n  video_title: title,\n  description: String(s.description || '').trim(),\n  tags\n}, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "2c66a347-4531-44de-a3e2-95e57042dd2d",
+      "name": "Parse Script",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.speechify.ai/v1/audio/speech",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input: $json.voiceover_script, voice_id: 'geffen_32', audio_format: 'mp3', model: 'simba-3.2' }) }}",
+        "options": {}
+      },
+      "id": "3b6a9b7a-da64-4c16-b57a-92c4afc14381",
+      "name": "Generate Voiceover (Speechify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1792,
+        1168
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "speechify"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const audioData = $json.audio_data;\nif (!audioData) throw new Error('Speechify returned no audio_data: ' + JSON.stringify($json).slice(0, 200));\nconst buf = Buffer.from(audioData, 'base64');\nconst binary = await this.helpers.prepareBinaryData(buf, 'voice.mp3', 'audio/mpeg');\nreturn [{ json: { audio_format: $json.audio_format || 'mp3' }, binary: { data: binary }, pairedItem: { item: 0 } }];"
+      },
+      "id": "18a2f559-3f8a-4c04-a1e4-a652303bb1c6",
+      "name": "Decode Speechify Audio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://plantrea.com/wp-json/wp/v2/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Disposition",
+              "value": "=attachment; filename=\"voice-handicraft-{{ $now.toMillis() }}.mp3\""
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "c86766f3-717e-4b76-9e5f-16775276621a",
+      "name": "Upload Voice to Plantrea Media",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        1168
+      ],
+      "credentials": {
+        "wordpressApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "PLANTREA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.shotstack.io/edit/{{ $('Config').first().json.shotstackEnv }}/probe/{{ encodeURIComponent($json.source_url) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $('Config').first().json.shotstackApiKey }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "41b32260-e3c8-4a40-8b17-9292bdd23d82",
+      "name": "Probe Voice Duration (Shotstack)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2464,
+        1168
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst col = $('Collect Photos').first().json;\nconst photoUrls = col.photoUrls;\nconst voiceUrl = $('Upload Voice to Plantrea Media').first().json.source_url;\nconst script = $('Parse Script').first().json;\nconst probe = $input.first().json || {};\n\n// Voice length: Shotstack probe first, word-count estimate as fallback\nlet dur = parseFloat(probe?.response?.metadata?.format?.duration ?? probe?.response?.metadata?.streams?.[0]?.duration);\nif (!(dur > 5)) dur = script.voiceover_script.split(/\\s+/).length / 2.5;\nconst total = Math.round((dur + 1.5) * 10) / 10;\n\n// Photo slideshow: each photo shown once if possible (3.5-6 s each), then looped\nconst slot = Math.min(6, Math.max(3.5, total / photoUrls.length));\nconst effects = ['zoomIn', 'zoomOut', 'zoomInSlow', 'zoomOutSlow'];\nconst count = Math.ceil(total / slot);\nconst clips = [];\nfor (let i = 0; i < count; i++) {\n  const start = Math.round(i * slot * 10) / 10;\n  const length = Math.min(slot, total - start);\n  if (length < 0.5) break;\n  clips.push({\n    asset: { type: 'image', src: photoUrls[i % photoUrls.length] },\n    start, length, fit: 'crop',\n    effect: effects[i % effects.length],\n    transition: { in: 'fade', out: 'fade' }\n  });\n}\n\nconst H = 1920;\nconst clean = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst hookClip = {\n  asset: {\n    type: 'html', html: '<p>' + clean(script.hook || '') + '</p>', width: 960, height: 300,\n    css: 'p { font-family: \"Open Sans\", sans-serif; font-weight: 800; font-size: 70px; line-height: 1.15; color: #ffffff; text-align: center; text-shadow: 0 4px 14px rgba(0,0,0,0.85); }'\n  },\n  start: 0.3, length: 3.2, position: 'top', offset: { y: -0.12 }, transition: { in: 'fade', out: 'fade' }\n};\n\n// Small name tag at the bottom while the voice plays\nconst nameTag = {\n  asset: {\n    type: 'html', html: '<p>' + clean(col.name) + '</p>', width: 900, height: 110,\n    css: 'p { font-family: \"Open Sans\", sans-serif; font-weight: 700; font-size: 44px; color: #ffd54a; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,0.85); }'\n  },\n  start: 3.5, length: Math.max(1, total - 3.5), position: 'bottom', offset: { y: 0.1 }, transition: { in: 'fade' }\n};\n\n// Closing card starts when the spoken closing starts\nconst mainW = script.main_script.split(/\\s+/).length;\nconst outW = script.outro_script.split(/\\s+/).length;\nlet outroStart = dur * mainW / (mainW + outW) - 0.3;\noutroStart = Math.max(3, Math.min(outroStart, total - 6));\noutroStart = Math.round(outroStart * 10) / 10;\nconst outroLen = Math.round((total - outroStart) * 10) / 10;\n\nconst line = (text, size, color, yPx, weight, h) => ({\n  asset: {\n    type: 'html', html: '<p>' + clean(text) + '</p>',\n    css: 'p { font-family: \"Open Sans\", sans-serif; font-weight: ' + (weight || 800) + '; font-size: ' + size + 'px; color: ' + color + '; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }',\n    width: 900, height: h || Math.round(size * 1.5)\n  },\n  start: outroStart + 0.3, length: Math.max(1, outroLen - 0.3), position: 'center', offset: { y: yPx / H }, transition: { in: 'fade' }\n});\n\nconst nm = String(col.name);\nconst nmSize = nm.length <= 18 ? 84 : nm.length <= 28 ? 66 : 52;\nconst nmLines = Math.max(1, Math.ceil(nm.length * nmSize * 0.56 / 900));\nconst outroLines = [\n  line('WAYANAD HANDICRAFTS', 38, '#9be3c4', 470, 700),\n  line(nm, nmSize, '#ffffff', 330, 800, Math.round(nmSize * 1.3 * nmLines)),\n  line(col.material || '', 42, '#ffd54a', 160, 700),\n  line('Find it at', 40, '#e8f5ee', 40, 600),\n  line(cfg.siteName, 92, '#ffd54a', -70, 800),\n  line('Handicrafts section', 44, '#ffffff', -190, 700),\n  line('A Wynorg Nursery store', 36, '#e8f5ee', -320, 600)\n].filter(l => l.asset.html !== '<p></p>');\n\nconst outroCard = {\n  asset: { type: 'shape', shape: 'rectangle', rectangle: { width: 940, height: 1300, cornerRadius: 40 }, fill: { color: '#073224', opacity: 0.45 } },\n  start: outroStart, length: outroLen, position: 'center', offset: { y: 0.005 }, transition: { in: 'fade' }\n};\n\nconst body = {\n  timeline: {\n    soundtrack: { src: voiceUrl, effect: 'fadeOut' },\n    background: '#000000',\n    tracks: [ ...outroLines.map(l => ({ clips: [l] })), { clips: [outroCard] }, { clips: [hookClip] }, { clips: [nameTag] }, { clips } ]\n  },\n  output: { format: 'mp4', resolution: '1080', aspectRatio: '9:16' }\n};\nreturn [{ json: body, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "a36f082e-e8cf-4d0a-8403-7d064c59d1b5",
+      "name": "Build Shotstack Render JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.shotstack.io/edit/' + $('Config').first().json.shotstackEnv + '/render' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $('Config').first().json.shotstackApiKey }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "3e2bd59e-4683-4bde-8d87-48b51a7413e9",
+      "name": "Submit Shotstack Render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ...$json, renderStartedAt: Date.now() }, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "76b903d8-ef6d-438b-8577-3448c6ab5328",
+      "name": "Record Render Start",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "id": "e355bacb-c589-42eb-a021-20e936d87137",
+      "name": "Wait Before Poll",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.shotstack.io/edit/' + $('Config').first().json.shotstackEnv + '/render/' + $('Submit Shotstack Render').first().json.response.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $('Config').first().json.shotstackApiKey }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "05598387-7313-4d09-8c37-cd2119ddbf2d",
+      "name": "Check Render Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "16f258ab-bea7-4b2c-81b7-d180d5032055",
+              "leftValue": "={{ $json.response.status }}",
+              "rightValue": "done",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "81eaf3ea-d9a2-4e85-b6aa-460c154ac71f",
+      "name": "Render Done?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "b1ea2d90-d90d-4dc4-a5a4-955b46601a86",
+              "leftValue": "={{ $json.response.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c41e4744-bddf-4784-b551-952a4d80ee50",
+              "leftValue": "={{ Date.now() - $('Record Render Start').first().json.renderStartedAt }}",
+              "rightValue": 600000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "c41ef5e8-fdac-4586-a489-7e0d0b875434",
+      "name": "Render Failed or Timed Out?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegramChatId }}",
+        "text": "=Handicraft video render FAILED or timed out for \"{{ $('Collect Photos').first().json.name }}\". The product page and blog are live; the video was not made.\n{{ $json.response.error || '' }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f8754c14-6ab9-4efb-acbf-7b6b5d42639e",
+      "name": "Alert: Render Failed",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1568,
+        1552
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "winfoshorts"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegramChatId }}",
+        "text": "=Video ready: {{ $('Collect Photos').first().json.name }} ({{ $('Pick Narrator').first().json.persona_name }})\n{{ $json.response.url }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7b931a6a-d84a-4792-a210-1d5cf7295d35",
+      "name": "Telegram Video Preview",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        1264
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "winfoshorts"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "9713c0ce-cb3e-402a-92e9-491331a0e9e9",
+              "leftValue": "={{ /^y/i.test(String($('Config').first().json.postToSocials || 'No')) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7f1eb5dd-138d-412d-9770-814ffbdda2c7",
+      "name": "Post to Socials?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.response.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "b37cb876-6347-4ebe-98aa-514b700366c5",
+      "name": "Download Rendered Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1568,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nitem.binary.data.mimeType = 'video/mp4';\nitem.binary.data.fileName = 'wayanad-handicraft.mp4';\nitem.binary.data.fileExtension = 'mp4';\nreturn [item];"
+      },
+      "id": "7adf6537-490a-4710-b6c6-1acb38f98953",
+      "name": "Fix Video MIME Type",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Parse Script').first().json.video_title }}",
+        "regionCode": "IN",
+        "categoryId": "26",
+        "options": {
+          "description": "={{ $('Parse Script').first().json.description }}\n\nSee this piece: {{ $('Create WooCommerce Product').first().json.permalink }}\nThe story behind it: {{ $('Create Blog Post').first().json.link }}\n\nWayanad handicrafts and plants at https://{{ $('Config').first().json.siteName }}",
+          "privacyStatus": "={{ $('Config').first().json.youtubePrivacy }}",
+          "selfDeclaredMadeForKids": false,
+          "tags": "={{ $('Parse Script').first().json.tags.join(', ') }}"
+        }
+      },
+      "id": "6b4b3656-f925-421d-8dab-4a32ea0d32a9",
+      "name": "Upload Short to YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        1392
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YouTube WYNORG NURSERY"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const vid = $json.uploadId || $json.id || $json.videoId || '';\nconst post = $('Build Post HTML').first().json;\nif (!vid) {\n  return [{ json: { video_id: '', video_url: '', content_with_video: post.full_html, youtube_failed: true }, pairedItem: { item: 0 } }];\n}\nconst embed =\n  '\\n<h2>Watch the Short</h2>\\n' +\n  '<div style=\"max-width:360px;margin:0 auto;\"><div style=\"position:relative;padding-bottom:177.78%;height:0;overflow:hidden;\">' +\n  '<iframe src=\"https://www.youtube.com/embed/' + vid + '\" title=\"Wayanad handicraft short\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;\" frameborder=\"0\" allowfullscreen></iframe>' +\n  '</div></div>\\n';\nreturn [{ json: {\n  video_id: vid,\n  video_url: 'https://www.youtube.com/shorts/' + vid,\n  content_with_video: post.pre_html + embed + post.post_html,\n  youtube_failed: false\n}, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "66df2621-fdf3-493b-93b7-a3603e543fe6",
+      "name": "Build Video Embed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "postId": "={{ $('Create Blog Post').first().json.id }}",
+        "updateFields": {
+          "content": "={{ $json.content_with_video }}"
+        }
+      },
+      "id": "3a235c0d-be97-446c-8fb0-8657e1db9343",
+      "name": "Add Video To Blog Post",
+      "type": "n8n-nodes-base.wordpress",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        1392
+      ],
+      "credentials": {
+        "wordpressApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "PLANTREA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.logSheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Handicrafts",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.setZone('Asia/Kolkata').toFormat('yyyy-MM-dd') }}",
+            "Item": "={{ $('Collect Photos').first().json.name }}",
+            "Type": "={{ $('Collect Photos').first().json.itemType }}",
+            "Price": "={{ $('Collect Photos').first().json.price }}",
+            "Cost": "={{ $('Collect Photos').first().json.cost || '' }}",
+            "Margin": "={{ $('Collect Photos').first().json.cost ? $('Collect Photos').first().json.price - $('Collect Photos').first().json.cost : '' }}",
+            "Qty": "={{ $('Collect Photos').first().json.qty }}",
+            "Shipping": "={{ $('Collect Photos').first().json.shippingClass }}",
+            "Product Link": "={{ $('Create WooCommerce Product').first().json.permalink }}",
+            "Blog Link": "={{ $('Create Blog Post').first().json.link }}",
+            "Short Link": "={{ $('Build Video Embed').first().json.video_url }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "3eaac7c7-3e22-4df7-89e4-6340749beb26",
+      "name": "Log Handicraft to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        0,
+        1712
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "GOOGLE REAL"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegramChatId }}",
+        "text": "=Your handicraft post is live!\n{{ $('Collect Photos').first().json.name }}\nProduct: {{ $('Create WooCommerce Product').first().json.permalink }}\nBlog: {{ $('Create Blog Post').first().json.link }}\nShort: {{ $('Build Video Embed').first().json.youtube_failed ? 'YouTube upload FAILED - check the n8n execution' : $('Build Video Embed').first().json.video_url }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7b87553a-ed90-4b75-a311-2b7a4bd1ecfd",
+      "name": "Success: Posted",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        1712
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "winfoshorts"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Only the temporary voice file is deleted. The photos stay in the media library because the product and blog use them.\nconst ids = [$('Upload Voice to Plantrea Media').first().json.id].filter(Boolean);\nreturn ids.map(id => ({ json: { media_id: id } }));\n"
+      },
+      "id": "39dbbbc4-a3e6-41f2-b341-00fc8074a962",
+      "name": "Prepare Cleanup List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://plantrea.com/wp-json/wp/v2/media/{{ $json.media_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "force",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c5eded47-b7da-4701-8c04-77faa98de14f",
+      "name": "Delete Temp Media",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        672,
+        1712
+      ],
+      "credentials": {
+        "wordpressApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "PLANTREA"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v22.0/me/videos",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Parse Script').first().json.video_title.replace(' #Shorts','') }}\n{{ $('Parse Script').first().json.description }}\n{{ $('Create WooCommerce Product').first().json.permalink }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bf0c14fc-04e9-4df9-a7ad-7e4c137b362e",
+      "name": "Post Video to Facebook Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2016,
+        1568
+      ],
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "wynorgnursery/wayanadinfo"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://graph.facebook.com/v22.0/' + $('Config').first().json.igUserId + '/media' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "media_type",
+              "value": "REELS"
+            },
+            {
+              "name": "video_url",
+              "value": "={{ $('Check Render Status').first().json.response.url }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('Parse Script').first().json.video_title.replace(' #Shorts','') }}\n{{ $('Parse Script').first().json.description }}\nLink in bio: plantrea.com - Wayanad handicrafts and plants\n#WayanadHandicrafts #KeralaCrafts #Plantrea #WynorgNursery"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4f84338f-bbe3-42b5-a301-2f3f70613751",
+      "name": "Create Instagram Container",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        1568
+      ],
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "wynorgnursery/wayanadinfo"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "id": "90373b0d-770c-484e-8349-7541fe91574f",
+      "name": "Wait Before IG Publish",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2464,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://graph.facebook.com/v22.0/' + $('Config').first().json.igUserId + '/media_publish' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $('Create Instagram Container').first().json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "779784f1-5f59-4ea4-975c-dd31468e33bb",
+      "name": "Publish to Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        1872
+      ],
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "wynorgnursery/wayanadinfo"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fb = $('Post Video to Facebook Page').first().json || {};\nconst ig = $('Publish to Instagram').first().json || {};\nconst col = $('Collect Photos').first().json;\nconst fbOk = !!fb.id && !fb.error;\nconst igOk = !!ig.id && !ig.error;\nconst errOf = o => String((o.error && (o.error.message || o.error)) || o.message || '').slice(0, 160);\nreturn [{ json: {\n  text: 'Social posts for \"' + col.name + '\"\\nFacebook: ' + (fbOk ? 'OK' : 'FAILED ' + errOf(fb)) + '\\nInstagram: ' + (igOk ? 'OK' : 'FAILED ' + errOf(ig)) + (fbOk && igOk ? '' : '\\nCheck the n8n execution for the failed step.')\n}, pairedItem: { item: 0 } }];\n"
+      },
+      "id": "3cb3994b-010f-4cc6-ae10-074240bd114f",
+      "name": "Social Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        1872
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegramChatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "324f7b2c-4a0c-4846-8372-7e733f6e8e43",
+      "name": "Notify: Facebook and Instagram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        1872
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "winfoshorts"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "HANDICRAFTS - FORM TO PRODUCT + HERITAGE BLOG + VIDEO (plantrea.com)\n\nWHAT IT DOES: open the form (path /form/handicraft-listing), add an item with real photos. The workflow then: uploads the photos to plantrea.com -> writes honest product copy -> creates the WooCommerce product (category Handicrafts, stock, shipping class) -> writes a Wayanad heritage / climate / craft blog with a product card -> makes a vertical video with a voice-over -> posts it to YouTube, Facebook and Instagram (when postToSocials = Yes) -> adds the Short to the blog -> logs the item to a Google Sheet.\n\nBEFORE THE FIRST RUN (Config node)\n1. productCategoryId: the WooCommerce category ID of Handicrafts (Products > Categories; hover the category to see the ID).\n2. WooCommerce > Settings > Shipping > Shipping classes: create two classes with slugs  handicrafts  and  handicrafts-small  and set their costs in the India zone Flat rate (see the Shipping Type field on the form).\n3. logSheetId (optional): a Google Sheet with a tab named Handicrafts and these headers: Date, Item, Type, Price, Cost, Margin, Qty, Shipping, Product Link, Blog Link, Short Link. Share it with the Google service account.\n4. Re-select the credentials if n8n shows a red warning. Shotstack stays on stage (watermark) until you set shotstackEnv to v1 with a production key.\n\nTESTING: postToSocials = No (default) makes the product, blog and video and sends only the video link to Telegram. Set it to Yes to post. listingStatus = publish makes the product and blog live immediately: check the first few listings and edit if needed.\n\nHONESTY RULES BUILT IN: the AI may say handmade, made by, rare, tribal or certified ONLY if you typed it in the form. Photos must be real photos of the exact piece.",
+        "height": 520,
+        "width": 760
+      },
+      "id": "0f7ec8a1-66dd-447c-a454-e47a467f99df",
+      "name": "Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Handicraft Form": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Prepare Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Photos": {
+      "main": [
+        [
+          {
+            "node": "Resize Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resize Photo": {
+      "main": [
+        [
+          {
+            "node": "Upload Photo to Plantrea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Photo to Plantrea": {
+      "main": [
+        [
+          {
+            "node": "Collect Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Photos": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Product Copy",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify: Received",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - Product Copy": {
+      "main": [
+        [
+          {
+            "node": "Parse Product Copy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Product Copy": {
+      "main": [
+        [
+          {
+            "node": "Create WooCommerce Product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create WooCommerce Product": {
+      "main": [
+        [
+          {
+            "node": "Product Created?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Created?": {
+      "main": [
+        [
+          {
+            "node": "Finish Product",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert: Product Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finish Product": {
+      "main": [
+        [
+          {
+            "node": "Get Wayanad Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Wayanad Weather": {
+      "main": [
+        [
+          {
+            "node": "Build Blog Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Blog Context": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Heritage Blog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - Heritage Blog": {
+      "main": [
+        [
+          {
+            "node": "Build Post HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Post HTML": {
+      "main": [
+        [
+          {
+            "node": "Create Blog Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Blog Post": {
+      "main": [
+        [
+          {
+            "node": "Notify: Listing Live",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Pick Narrator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Narrator": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Shorts Scriptwriter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - Shorts Scriptwriter": {
+      "main": [
+        [
+          {
+            "node": "Parse Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Script": {
+      "main": [
+        [
+          {
+            "node": "Generate Voiceover (Speechify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Voiceover (Speechify)": {
+      "main": [
+        [
+          {
+            "node": "Decode Speechify Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decode Speechify Audio": {
+      "main": [
+        [
+          {
+            "node": "Upload Voice to Plantrea Media",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Voice to Plantrea Media": {
+      "main": [
+        [
+          {
+            "node": "Probe Voice Duration (Shotstack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe Voice Duration (Shotstack)": {
+      "main": [
+        [
+          {
+            "node": "Build Shotstack Render JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Shotstack Render JSON": {
+      "main": [
+        [
+          {
+            "node": "Submit Shotstack Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Shotstack Render": {
+      "main": [
+        [
+          {
+            "node": "Record Render Start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Render Start": {
+      "main": [
+        [
+          {
+            "node": "Wait Before Poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before Poll": {
+      "main": [
+        [
+          {
+            "node": "Check Render Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Render Status": {
+      "main": [
+        [
+          {
+            "node": "Render Done?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Done?": {
+      "main": [
+        [
+          {
+            "node": "Telegram Video Preview",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post to Socials?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Render Failed or Timed Out?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Failed or Timed Out?": {
+      "main": [
+        [
+          {
+            "node": "Alert: Render Failed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait Before Poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Socials?": {
+      "main": [
+        [
+          {
+            "node": "Download Rendered Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Cleanup List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Rendered Video": {
+      "main": [
+        [
+          {
+            "node": "Fix Video MIME Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fix Video MIME Type": {
+      "main": [
+        [
+          {
+            "node": "Upload Short to YouTube",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post Video to Facebook Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Short to YouTube": {
+      "main": [
+        [
+          {
+            "node": "Build Video Embed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Video Embed": {
+      "main": [
+        [
+          {
+            "node": "Add Video To Blog Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Video To Blog Post": {
+      "main": [
+        [
+          {
+            "node": "Log Handicraft to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Handicraft to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Success: Posted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Success: Posted": {
+      "main": [
+        [
+          {
+            "node": "Prepare Cleanup List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Cleanup List": {
+      "main": [
+        [
+          {
+            "node": "Delete Temp Media",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Video to Facebook Page": {
+      "main": [
+        [
+          {
+            "node": "Create Instagram Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Instagram Container": {
+      "main": [
+        [
+          {
+            "node": "Wait Before IG Publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before IG Publish": {
+      "main": [
+        [
+          {
+            "node": "Publish to Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish to Instagram": {
+      "main": [
+        [
+          {
+            "node": "Social Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Social Status": {
+      "main": [
+        [
+          {
+            "node": "Notify: Facebook and Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Product Copy": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Product Copy",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Blog": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Heritage Blog",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Shorts": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Shorts Scriptwriter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
