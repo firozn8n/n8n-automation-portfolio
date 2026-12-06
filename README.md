@@ -1,4 +1,5 @@
 # Firoz | AI & Business Automation Engineer
+![Workflow canvas](wf1.png)
 
 **I build automation systems that run small businesses on autopilot: WhatsApp bots, order management, and daily content pipelines, using n8n, Google Gemini and Google Sheets.**
 
